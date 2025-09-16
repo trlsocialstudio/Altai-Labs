@@ -1,0 +1,5 @@
+{
+  "name": "ChromaCrystal: 3D Palette Generator",
+  "description": "An AI-powered color palette generator that visualizes colors as interactive 3D dodecahedron crystals. Generate, explore, and export stunning color schemes for your projects.",
+  "requestFramePermissions": []
+}

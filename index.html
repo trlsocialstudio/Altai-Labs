@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChromaCrystal: 3D Palette Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.1?plugins=typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            backgroundImage: {
+              'dotted-pattern-light': "radial-gradient(theme(colors.gray.300) 1px, transparent 1px)",
+              'dotted-pattern-dark': "radial-gradient(theme(colors.gray.700) 1px, transparent 1px)",
+            },
+            backgroundSize: {
+              '16': '16px 16px',
+            },
+            colors: {
+              'brand-light': '#f3f4f6',
+              'brand-dark': '#1a1a1a',
+              'brand-primary': '#6366f1',
+              'brand-primary-darker': '#4338ca',
+              'brand-secondary': '#a855f7',
+              'brand-secondary-darker': '#7e22ce',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.3s ease-in-out forwards',
+              'fadeOut': 'fadeOut 0.3s ease-in-out forwards',
+              'slide-in': 'slideInFromRight 0.5s ease-in-out forwards',
+              'slide-out': 'slideOutToRight 0.5s ease-in-out forwards',
+              'slide-in-bottom': 'slideInFromBottom 0.5s ease-in-out forwards',
+              'slide-out-bottom': 'slideOutToBottom 0.5s ease-in-out forwards',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'scale(0.95) translateY(-10px)' },
+                '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+              },
+              fadeOut: {
+                '0%': { opacity: '1', transform: 'translateY(0) translateX(-50%)' },
+                '100%': { opacity: '0', transform: 'translateY(20px) translateX(-50%)' },
+              },
+              slideInFromRight: {
+                '0%': { transform: 'translateX(100%)', opacity: '0' },
+                '100%': { transform: 'translateX(0)', opacity: '1' },
+              },
+              slideOutToRight: {
+                '0%': { transform: 'translateX(0)', opacity: '1' },
+                '100%': { transform: 'translateX(100%)', opacity: '0' },
+              },
+              slideInFromBottom: {
+                '0%': { transform: 'translateY(100%)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              slideOutToBottom: {
+                '0%': { transform: 'translateY(0)', opacity: '1' },
+                '100%': { transform: 'translateY(100%)', opacity: '0' },
+              },
+            },
+          },
+        },
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.19.0",
+    "@react-three/fiber": "https://aistudiocdn.com/@react-three/fiber@^9.3.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@react-three/drei": "https://aistudiocdn.com/@react-three/drei@^10.7.6",
+    "three": "https://aistudiocdn.com/three@^0.180.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-brand-light dark:bg-brand-dark">
+    <div id="root"></div>
+  </body>
+</html>
